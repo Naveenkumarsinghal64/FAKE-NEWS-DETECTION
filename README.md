@@ -1,91 +1,118 @@
 # Fake News Detection System
-### ML Lab Project | NLP + Text Classification
+
+This project uses Machine Learning and Natural Language Processing (NLP) to classify news articles as Fake or Real.
+
+---
+
+## Features
+
+* Text preprocessing using NLP
+* Exploratory Data Analysis (EDA)
+* TF-IDF vectorization
+* Machine learning models (Logistic Regression, etc.)
+* Model evaluation using accuracy and F1-score
+* Optional Streamlit-based UI
+
+---
+
+## Tech Stack
+
+* Python
+* Pandas, NumPy
+* Scikit-learn
+* NLTK
+* Matplotlib, Seaborn
+* Streamlit
 
 ---
 
 ## Project Structure
+
 ```
-fake_news_detection/
+Fake-News-Detection/
+│
+├── data/                    # Dataset (not included)
+├── outputs/                 # Generated graphs and results
+├── app.py                   # UI application
 ├── fake_news_detection.py   # Main ML pipeline
-├── app.py                   # Streamlit web app
-├── requirements.txt         # Dependencies
-├── data/                    # Place dataset here
-│   ├── true.csv             # Real news articles (Kaggle)
-│   └── fake.csv             # Fake news articles (Kaggle)
-├── models/                  # Saved trained models
-└── outputs/                 # Generated plots & reports
+├── requirements.txt
+├── README.md
 ```
 
 ---
 
 ## Dataset
-Download from Kaggle: https://www.kaggle.com/c/fake-news/data
-- `true.csv` — ~21,000 real news articles
-- `fake.csv` — ~23,000 fake news articles
 
-If dataset not found, a **synthetic demo dataset** is auto-generated.
+Dataset is not included due to size.
+
+Download from:
+https://www.kaggle.com/datasets/clmentbisaillon/fake-and-real-news-dataset
+
+After downloading, place:
+
+* Fake.csv
+* True.csv
+
+inside the `data/` folder.
 
 ---
 
-## Setup & Run
+## Installation
 
-```bash
-# Install dependencies
+```
 pip install -r requirements.txt
+```
 
-# Run main ML pipeline
+---
+
+## Usage
+
+Run the main pipeline:
+
+```
 python fake_news_detection.py
+```
 
-# Launch interactive web app
+Run the UI (optional):
+
+```
 streamlit run app.py
 ```
 
 ---
 
-## Algorithms Used
-| Model               | Vectorizer | Notes                        |
-|---------------------|-----------|-------------------------------|
-| Logistic Regression | TF-IDF    | Fast, interpretable, strong   |
-| Naive Bayes         | TF-IDF    | Simple probabilistic baseline |
-| Linear SVM          | TF-IDF    | Great for text classification |
-| Random Forest       | TF-IDF    | Ensemble, handles noise well  |
+## Output
+
+* EDA visualizations saved in `outputs/`
+* Model comparison results
+* Accuracy and F1-score displayed in terminal
 
 ---
 
-## Pipeline Overview
-```
-Raw Text
-   ↓
-Text Cleaning (lowercase, remove URLs, stopwords)
-   ↓
-TF-IDF Vectorization (unigrams + bigrams)
-   ↓
-Model Training (4 classifiers compared)
-   ↓
-Evaluation (Accuracy, Precision, Recall, F1)
-   ↓
-Confusion Matrix + ROC Curve
-   ↓
-Prediction on New Articles
-```
+## Results
+
+* Approx. 98% accuracy achieved
+* Model trained on balanced dataset
 
 ---
 
-## Key Features
-- Automated text preprocessing with NLTK
-- TF-IDF with bigrams for richer features
-- 4 model comparison with metrics table
-- Confusion matrix & model comparison plots
-- Clickbait signal detection (CAPS, exclamation marks)
-- Streamlit web app for live predictions
-- Synthetic data fallback for demo without Kaggle
+## Limitations
+
+* Performs best on longer news articles
+* Short headlines may not be classified accurately
+* Not a real-world fact verification system
 
 ---
 
-## Expected Results (on Kaggle dataset)
-| Model               | Accuracy |
-|---------------------|---------|
-| Logistic Regression | ~98%    |
-| Linear SVM          | ~99%    |
-| Naive Bayes         | ~94%    |
-| Random Forest       | ~98%    |
+## Future Improvements
+
+* Use deep learning models (LSTM, BERT)
+* Integrate live news APIs
+* Improve UI and user experience
+* Deploy as a web application
+
+---
+
+## Author
+
+Naveen Singhal
